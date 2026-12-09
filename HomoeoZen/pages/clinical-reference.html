@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Reference Aid | HomoeoZen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+    <style>
+        body { min-height: 100vh; background: linear-gradient(135deg, #e0f2fe, #f8fafc, #dbeafe); }
+        .ref-hero {
+            padding: 48px 0; color: #fff;
+            background: linear-gradient(120deg, #0284c7, #38bdf8);
+            border-radius: 0 0 32px 32px;
+        }
+        .ref-card {
+            padding: 24px; border-radius: 20px;
+            background: rgba(255,255,255,0.88);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 10px 30px rgba(2,132,199,0.08);
+            backdrop-filter: blur(14px);
+        }
+        .symptom-chip {
+            border: 1px solid #bae6fd; background: #fff; color: #0369a1;
+            border-radius: 25px; padding: 6px 14px; font-size: 13px; font-weight: 600;
+            transition: .2s;
+        }
+        .symptom-chip.active { background: #0284c7; border-color: #0284c7; color: #fff; }
+        .warning-box {
+            background: #fff7ed; border-left: 4px solid #f97316;
+            border-radius: 12px; padding: 16px; color: #9a3412; font-size: 13px;
+        }
+        body.dark-mode { background: #0B1220; color: #e2e8f0; }
+        body.dark-mode .ref-hero { background: linear-gradient(120deg, #082f49, #0369a1); }
+        body.dark-mode .ref-card { background: rgba(17,28,46,0.95); border-color: #334155; }
+        body.dark-mode .symptom-chip { background: #1e293b; color: #7dd3fc; border-color: #334155; }
+        body.dark-mode .symptom-chip.active { background: #0284c7; color: #fff; }
+        body.dark-mode .warning-box { background: #431407; color: #fed7aa; }
+        .ref-card { transition: transform .2s, box-shadow .2s; }
+        .ref-card:hover { box-shadow: 0 14px 36px rgba(2,132,199,0.14); }
+        .ref-card h4 { color: #0c4a6e; }
+        .ref-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: #0284c7; margin-bottom: 8px; }
+        .ref-label small { text-transform: none; letter-spacing: 0; font-weight: 500; color: #94a3b8; margin-left: 6px; }
+        .sym-pill { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+            background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }
+        .sym-pill.matched { background: #dcfce7; color: #15803d; border-color: #86efac; }
+        .med-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+            background: linear-gradient(120deg, #0284c7, #38bdf8); color: #fff; text-decoration: none; box-shadow: 0 4px 12px rgba(2,132,199,.25); transition: .2s; }
+        .med-pill:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(2,132,199,.35); }
+        .ref-empty { color: #94a3b8; font-size: 13px; font-style: italic; }
+        .ref-source { border-top: 1px dashed #bae6fd; padding-top: 12px; font-size: 12px; color: #64748b; }
+        body.dark-mode .ref-card h4 { color: #e0f2fe; }
+        body.dark-mode .sym-pill { background: #1e293b; color: #7dd3fc; border-color: #334155; }
+        body.dark-mode .sym-pill.matched { background: #14532d; color: #bbf7d0; border-color: #166534; }
+        body.dark-mode .ref-source { border-color: #334155; color: #94a3b8; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="../index.html">🌿 HomoeoZen</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#refNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="refNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html" data-en="Dashboard" data-bn="ড্যাশবোর্ড">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="medicines.html" data-en="Medicine Library" data-bn="ওষুধের লাইব্রেরি">Medicine Library</a></li>
+                <li class="nav-item"><a class="nav-link active" href="clinical-reference.html" data-en="Clinical Reference" data-bn="ক্লিনিক্যাল রেফারেন্স">Clinical Reference</a></li>
+                <li class="nav-item"><button class="btn btn-outline-primary btn-sm" id="languageToggle" type="button">বাংলা</button></li>
+                <li class="nav-item"><button class="btn btn-outline-secondary btn-sm" id="themeToggle" type="button">🌙</button></li>
+                <li class="nav-item"><a href="../backend/logout.php" class="btn btn-outline-danger btn-sm" data-en="Logout" data-bn="লগআউট">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="ref-hero">
+    <div class="container">
+        <h1 class="fw-bold" data-en="Disease & Symptom Reference Aid" data-bn="রোগ ও লক্ষণ রেফারেন্স সহায়ক">
+            Disease & Symptom Reference Aid
+        </h1>
+        <p class="mb-0" data-en="Transparent reference lookup for registered doctors. Supports differential review without automated diagnosis or prescribing."
+           data-bn="নিবন্ধিত চিকিৎসকদের জন্য স্বচ্ছ রেফারেন্স অনুসন্ধান। স্বয়ংক্রিয় রোগ নির্ণয় বা প্রেসক্রিপশন ছাড়াই রেফারেন্স পর্যালোচনায় সহায়তা করে।">
+            Transparent reference lookup for registered doctors. Supports differential review without automated diagnosis or prescribing.
+        </p>
+    </div>
+</section>
+
+<main class="container py-5">
+    <!-- MANDATORY LIMITATIONS & WARNING -->
+    <div class="warning-box mb-4">
+        <strong data-en="⚠ Clinical Reference Limitation & Medical Warning"
+                data-bn="⚠ ক্লিনিক্যাল রেফারেন্স সীমাবদ্ধতা ও চিকিৎসা সতর্কতা">
+            ⚠ Clinical Reference Limitation & Medical Warning
+        </strong>
+        <p class="mb-0 mt-1"
+           data-en="This system is a reference aid only. It does NOT provide a definitive diagnosis, does NOT calculate certainty, and does NOT prescribe medicine. Overlapping symptoms across conditions create inherent uncertainty. Always perform full clinical evaluation and seek conventional emergency or specialist care when warning signs (severe pain, high fever, breathing difficulty, neurological deficits, or rapid deterioration) are present."
+           data-bn="এই সিস্টেমটি শুধুমাত্র একটি রেফারেন্স সহায়ক। এটি চূড়ান্ত রোগ নির্ণয় দেয় না এবং স্বয়ংক্রিয়ভাবে ওষুধ নির্ধারণ করে না। বিভিন্ন অবস্থায় লক্ষণের মিল থাকায় অনিশ্চয়তা থাকতে পারে। গুরুতর ব্যথা, উচ্চ জ্বর, শ্বাসকষ্ট, স্নায়বিক সমস্যা বা দ্রুত অবনতির মতো বিপদজনক লক্ষণে সর্বদা প্রচলিত জরুরি চিকিৎসা মূল্যায়ন গ্রহণ করুন।">
+            This system is a reference aid only. It does NOT provide a definitive diagnosis, does NOT calculate certainty, and does NOT prescribe medicine. Overlapping symptoms across conditions create inherent uncertainty. Always perform full clinical evaluation and seek conventional emergency or specialist care when warning signs (severe pain, high fever, breathing difficulty, neurological deficits, or rapid deterioration) are present.
+        </p>
+    </div>
+
+    <!-- SEARCH FORM -->
+    <div class="ref-card mb-4">
+        <form id="refSearchForm">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" for="diseaseQuery" data-en="Disease / Condition Name" data-bn="রোগ / অবস্থার নাম">Disease / Condition Name</label>
+                    <input type="search" class="form-control" id="diseaseQuery"
+                           placeholder="Search condition..." data-en-placeholder="Search condition..." data-bn-placeholder="অবস্থার নাম লিখুন...">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" for="symptomQuery" data-en="Symptom Keyword" data-bn="লক্ষণ কীওয়ার্ড">Symptom Keyword</label>
+                    <input type="search" class="form-control" id="symptomQuery"
+                           placeholder="Search symptom..." data-en-placeholder="Search symptom..." data-bn-placeholder="লক্ষণ লিখুন...">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" for="categorySelect" data-en="Disease Category" data-bn="রোগের বিভাগ">Disease Category</label>
+                    <select class="form-select" id="categorySelect">
+                        <option value="all" data-en="All Categories" data-bn="সব বিভাগ">All Categories</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <span class="form-label fw-semibold d-block mb-2" data-en="Select Reference Symptoms:" data-bn="রেফারেন্স লক্ষণ নির্বাচন করুন:">Select Reference Symptoms:</span>
+                <div class="d-flex flex-wrap gap-2" id="symptomChips"></div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <button type="submit" class="btn btn-primary" data-en="Search Reference Database" data-bn="রেফারেন্স ডেটাবেজে খুঁজুন">
+                    Search Reference Database
+                </button>
+                <button type="button" class="btn btn-outline-secondary" id="clearSearchBtn" data-en="Clear Filters" data-bn="ফিল্টার মুছুন">
+                    Clear Filters
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- RECENT SEARCHES -->
+    <div class="ref-card mb-4 d-none" id="historyCard">
+        <h5 class="fw-bold mb-2" data-en="Recent Reference Searches" data-bn="সাম্প্রতিক রেফারেন্স অনুসন্ধান">Recent Reference Searches</h5>
+        <div class="d-flex flex-wrap gap-2" id="searchHistory"></div>
+    </div>
+
+    <!-- ERROR -->
+    <div class="alert alert-danger d-none rounded-4" id="refError"
+         data-en="Unable to load reference results." data-bn="রেফারেন্স ফলাফল লোড করা যায়নি।">
+        Unable to load reference results.
+    </div>
+
+    <!-- RESULTS -->
+    <div id="resultsContainer"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const diseaseQuery = document.getElementById("diseaseQuery");
+    const symptomQuery = document.getElementById("symptomQuery");
+    const categorySelect = document.getElementById("categorySelect");
+    const symptomChips = document.getElementById("symptomChips");
+    const resultsContainer = document.getElementById("resultsContainer");
+    const historyCard = document.getElementById("historyCard");
+    const searchHistory = document.getElementById("searchHistory");
+    const refError = document.getElementById("refError");
+    const selectedSymptomIds = new Set();
+
+    function getLang() {
+        return localStorage.getItem("homoeozen-language") || "en";
+    }
+
+    function pickText(en, bn) {
+        return getLang() === "bn" ? (bn || en || "") : (en || "");
+    }
+
+    function renderHistory(history) {
+        searchHistory.textContent = "";
+        if (!history || !history.length) {
+            historyCard.classList.add("d-none");
+            return;
+        }
+        historyCard.classList.remove("d-none");
+        history.forEach(function (item) {
+            let parsed = {};
+            try { parsed = JSON.parse(item.details || "{}"); } catch (e) {}
+            const labelParts = [];
+            if (parsed.disease_q) labelParts.push("Condition: " + parsed.disease_q);
+            if (parsed.symptom_q) labelParts.push("Symptom: " + parsed.symptom_q);
+            if (parsed.symptom_ids && parsed.symptom_ids.length) labelParts.push("Symptoms: #" + parsed.symptom_ids.join(","));
+            if (parsed.category && parsed.category !== "all") labelParts.push(parsed.category);
+            if (!labelParts.length) return;
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn btn-sm btn-outline-info";
+            btn.textContent = labelParts.join(" | ");
+            btn.addEventListener("click", function () {
+                diseaseQuery.value = parsed.disease_q || "";
+                symptomQuery.value = parsed.symptom_q || "";
+                categorySelect.value = parsed.category || "all";
+                selectedSymptomIds.clear();
+                (parsed.symptom_ids || []).forEach(function (id) { selectedSymptomIds.add(Number(id)); });
+                document.querySelectorAll(".symptom-chip").forEach(function (chip) {
+                    chip.classList.toggle("active", selectedSymptomIds.has(Number(chip.dataset.id)));
+                });
+                runSearch();
+            });
+            searchHistory.appendChild(btn);
+        });
+    }
+
+    function renderResults(results) {
+        resultsContainer.textContent = "";
+        if (!results || !results.length) {
+            const empty = document.createElement("div");
+            empty.className = "ref-card text-center text-muted";
+            empty.textContent = pickText(
+                "No matching reference conditions found. Absence of a match does not rule out a clinical condition.",
+                "মিল পাওয়া যায় এমন কোনো রেফারেন্স অবস্থা পাওয়া যায়নি। মিল না থাকা মানেই কোনো অবস্থা বাতিল নয়।"
+            );
+            resultsContainer.appendChild(empty);
+            return;
+        }
+
+        results.forEach(function (item) {
+            const card = document.createElement("div");
+            card.className = "ref-card mb-4";
+
+            const header = document.createElement("div");
+            header.className = "d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2";
+
+            const title = document.createElement("h4");
+            title.className = "fw-bold mb-0";
+            title.textContent = clean(pickText(item.name_en, item.name_bn));
+
+            const badges = document.createElement("div");
+            badges.className = "d-flex flex-wrap gap-2";
+
+            if (item.category_en && !/demo/i.test(item.category_en)) {
+                const catBadge = document.createElement("span");
+                catBadge.className = "badge text-bg-info";
+                catBadge.textContent = clean(pickText(item.category_en, item.category_bn));
+                badges.appendChild(catBadge);
+            }
+
+            if (item.match_ratio !== null) {
+                const scoreBadge = document.createElement("span");
+                scoreBadge.className = "badge text-bg-primary";
+                scoreBadge.textContent = "Matched " + item.matched_symptoms_count + "/" + item.total_symptoms_count + " symptoms";
+                badges.appendChild(scoreBadge);
+            }
+
+            header.appendChild(title);
+            header.appendChild(badges);
+            card.appendChild(header);
+
+            const descText = clean(pickText(item.description_en, item.description_bn));
+            if (descText && !/placeholder/i.test(descText)) {
+                const desc = document.createElement("p");
+                desc.className = "text-muted small mb-3";
+                desc.textContent = descText;
+                card.appendChild(desc);
+            }
+
+            // Symptoms
+            const symTitle = document.createElement("div");
+            symTitle.className = "ref-label mt-3";
+            symTitle.textContent = pickText("Symptoms", "লক্ষণ");
+            card.appendChild(symTitle);
+
+            const symList = document.createElement("div");
+            symList.className = "d-flex flex-wrap gap-2 mb-4";
+            const syms = (item.symptoms || []).filter(function (s) { return !/demo/i.test(s.name_en || ""); });
+            if (!syms.length) {
+                const none = document.createElement("span");
+                none.className = "ref-empty";
+                none.textContent = pickText("No symptoms linked yet.", "এখনও কোনো লক্ষণ যুক্ত করা হয়নি।");
+                symList.appendChild(none);
+            } else {
+                syms.forEach(function (s) {
+                    const pill = document.createElement("span");
+                    pill.className = "sym-pill" + (s.matched ? " matched" : "");
+                    pill.textContent = pickText(s.name_en, s.name_bn) + (s.matched ? " ✓" : "");
+                    symList.appendChild(pill);
+                });
+            }
+            card.appendChild(symList);
+
+            // Related medicines
+            const medTitle = document.createElement("div");
+            medTitle.className = "ref-label";
+            medTitle.textContent = pickText("Related Medicines", "সংশ্লিষ্ট ওষুধ");
+            const medNote = document.createElement("small");
+            medNote.textContent = pickText("reference only", "শুধুমাত্র রেফারেন্স");
+            medTitle.appendChild(medNote);
+            card.appendChild(medTitle);
+
+            const medWrap = document.createElement("div");
+            medWrap.className = "d-flex flex-wrap gap-2 mb-4";
+            if (!item.medicines || !item.medicines.length) {
+                const noneM = document.createElement("span");
+                noneM.className = "ref-empty";
+                noneM.textContent = pickText("No medicines linked yet.", "এখনও কোনো ওষুধ যুক্ত করা হয়নি।");
+                medWrap.appendChild(noneM);
+            } else {
+                item.medicines.forEach(function (m) {
+                    const a = document.createElement("a");
+                    a.href = "medicine-details.html?medicine=" + encodeURIComponent(m.slug);
+                    a.className = "med-pill";
+                    a.textContent = pickText(m.name_en, m.name_bn) + " →";
+                    medWrap.appendChild(a);
+                });
+            }
+            card.appendChild(medWrap);
+
+            // Reference source
+            const srcText = clean(item.reference_source || "");
+            if (srcText && !/placeholder|unverified/i.test(srcText)) {
+                const src = document.createElement("div");
+                src.className = "ref-source";
+                src.textContent = pickText("Source: ", "উৎস: ") + srcText;
+                card.appendChild(src);
+            }
+
+            resultsContainer.appendChild(card);
+        });
+    }
+
+    function clean(t) {
+        return String(t || "").replace(/\[(DEMO|ডেমো)\]\s*/gi, "").trim();
+    }
+
+    function runSearch() {
+        refError.classList.add("d-none");
+        const params = new URLSearchParams({
+            action: "clinical_reference",
+            disease_q: diseaseQuery.value.trim(),
+            symptom_q: symptomQuery.value.trim(),
+            category: categorySelect.value,
+            symptom_ids: Array.from(selectedSymptomIds).join(",")
+        });
+
+        fetch("../backend/api.php?" + params.toString(), { credentials: "same-origin" })
+            .then(function (r) {
+                if (r.status === 401 || r.status === 403) {
+                    window.location.replace("../login.html?status=login_required");
+                    return null;
+                }
+                if (!r.ok) throw new Error();
+                return r.json();
+            })
+            .then(function (data) {
+                if (!data) return;
+                renderResults(data.results || []);
+                renderHistory(data.history || []);
+            })
+            .catch(function () {
+                refError.classList.remove("d-none");
+            });
+    }
+
+    // Load metadata (auth check + symptoms + categories + history)
+    fetch("../backend/api.php?action=clinical_reference_meta", { credentials: "same-origin" })
+        .then(function (r) {
+            if (r.status === 401 || r.status === 403) {
+                window.location.replace("../login.html?status=login_required");
+                return null;
+            }
+            if (!r.ok) throw new Error();
+            return r.json();
+        })
+        .then(function (meta) {
+            if (!meta) return;
+            (meta.categories || []).forEach(function (c) {
+                const opt = document.createElement("option");
+                opt.value = c.category_en;
+                opt.textContent = pickText(c.category_en, c.category_bn);
+                categorySelect.appendChild(opt);
+            });
+            (meta.symptoms || []).forEach(function (s) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "symptom-chip";
+                btn.dataset.id = s.id;
+                btn.textContent = pickText(s.name_en, s.name_bn);
+                btn.addEventListener("click", function () {
+                    const id = Number(s.id);
+                    if (selectedSymptomIds.has(id)) {
+                        selectedSymptomIds.delete(id);
+                        btn.classList.remove("active");
+                    } else {
+                        selectedSymptomIds.add(id);
+                        btn.classList.add("active");
+                    }
+                });
+                symptomChips.appendChild(btn);
+            });
+            renderHistory(meta.history || []);
+            runSearch();
+        })
+        .catch(function () {
+            refError.classList.remove("d-none");
+        });
+
+    document.getElementById("refSearchForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        runSearch();
+    });
+
+    document.getElementById("clearSearchBtn").addEventListener("click", function () {
+        diseaseQuery.value = "";
+        symptomQuery.value = "";
+        categorySelect.value = "all";
+        selectedSymptomIds.clear();
+        document.querySelectorAll(".symptom-chip").forEach(function (c) { c.classList.remove("active"); });
+        runSearch();
+    });
+});
+</script>
+</body>
+</html>

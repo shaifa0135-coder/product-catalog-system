@@ -1,0 +1,1037 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Details | HomoeoZen</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+
+        body {
+            background: #f0f9ff;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        .details-navbar {
+            background: rgba(255,255,255,.88);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid #bae6fd;
+            padding: 14px 0;
+        }
+
+        .brand-logo {
+            color: #0284c7;
+            font-size: 25px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand-logo span { color: #0f172a; }
+
+        .nav-action {
+            border: 1px solid #bae6fd;
+            background: white;
+            color: #0369a1;
+            padding: 8px 14px;
+            border-radius: 25px;
+            margin-left: 6px;
+            font-size: 13px;
+        }
+
+        .nav-action:hover {
+            background: #0284c7;
+            color: white;
+        }
+
+        /* HERO */
+        .details-hero {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 65px 20px 90px;
+            background: linear-gradient(135deg,#e0f2fe,#f0f9ff,#dbeafe);
+        }
+
+        .hero-circle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .circle-one {
+            width: 240px;
+            height: 240px;
+            background: rgba(56,189,248,.2);
+            top: -90px;
+            left: -60px;
+        }
+
+        .circle-two {
+            width: 180px;
+            height: 180px;
+            background: rgba(2,132,199,.15);
+            right: 5%;
+            bottom: -70px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,.7);
+            border: 1px solid #bae6fd;
+            color: #0369a1;
+            border-radius: 30px;
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(34px,5vw,52px);
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .hero-title span { color: #0284c7; }
+
+        .hero-description {
+            color: #475569;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 15px auto 0;
+        }
+
+        /* MAIN CONTENT */
+        .details-section {
+            padding: 55px 0 80px;
+        }
+
+        .content-card {
+            background: rgba(255,255,255,.9);
+            border: 1px solid white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 10px 30px rgba(2,132,199,.07);
+            transition: .3s;
+        }
+
+        .content-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(2,132,199,.12);
+        }
+
+        .medicine-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e0f2fe;
+            color: #0284c7;
+            font-size: 36px;
+            margin-bottom: 18px;
+        }
+
+        .medicine-name {
+            font-size: 30px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .medicine-category {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .content-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .content-text {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.9;
+            margin-bottom: 0;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+        }
+
+        .info-row:last-child { border-bottom: none; }
+
+        .info-label {
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: #0f172a;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .notice-card {
+            background: #eff6ff;
+            border-left: 4px solid #0284c7;
+            border-radius: 12px;
+            padding: 18px;
+            color: #075985;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .warning-card {
+            background: #fff7ed;
+            border-left: 4px solid #f97316;
+            border-radius: 12px;
+            padding: 18px;
+            color: #9a3412;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 11px 20px;
+            background: linear-gradient(135deg,#38bdf8,#0284c7);
+            color: white;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .back-btn:hover { color: white; opacity: .9; }
+
+        /* FOOTER */
+        .details-footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 20px 20px;
+        }
+
+        .footer-brand {
+            color: #38bdf8;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .footer-description {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-title {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 17px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li { margin-bottom: 11px; }
+
+        .footer-links a {
+            color: #94a3b8;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover { color: #38bdf8; }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        /* DARK MODE */
+        body.dark-mode {
+            background: #020617;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .details-navbar {
+            background: rgba(15,23,42,.95);
+        }
+
+        body.dark-mode .brand-logo span { color: white; }
+
+        body.dark-mode .nav-action {
+            background: #1e293b;
+            color: #7dd3fc;
+            border-color: #334155;
+        }
+
+        body.dark-mode .details-hero {
+            background: linear-gradient(135deg,#0f172a,#082f49,#172554);
+        }
+
+        body.dark-mode .hero-title,
+        body.dark-mode .medicine-name,
+        body.dark-mode .content-title {
+            color: #f8fafc;
+        }
+
+        body.dark-mode .hero-description {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .hero-badge {
+            background: #1e293b;
+            color: #7dd3fc;
+        }
+
+        body.dark-mode .content-card {
+            background: #0f172a;
+            border-color: #334155;
+        }
+
+        body.dark-mode .content-text,
+        body.dark-mode .info-label {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .info-value {
+            color: #f8fafc;
+        }
+
+        body.dark-mode .info-row {
+            border-color: #334155;
+        }
+
+        body.dark-mode .medicine-icon,
+        body.dark-mode .medicine-category {
+            background: #082f49;
+            color: #7dd3fc;
+        }
+
+        body.dark-mode .notice-card {
+            background: #082f49;
+            color: #bae6fd;
+        }
+
+        body.dark-mode .warning-card {
+            background: #431407;
+            color: #fed7aa;
+        }
+
+        @media(max-width:576px) {
+            .details-hero { padding: 50px 15px 70px; }
+            .content-card { padding: 20px; }
+            .medicine-name { font-size: 25px; }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *,*::before,*::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar details-navbar sticky-top">
+        <div class="container">
+            <a href="../index.html" class="brand-logo">
+                Homoeo<span>Zen</span>
+            </a>
+
+            <div class="d-flex align-items-center">
+                <a href="medicines.html" class="nav-action d-none d-sm-inline-block"
+                   data-en="Library" data-bn="লাইব্রেরি">Library</a>
+
+                <button class="nav-action" id="languageToggle" type="button">
+                    বাংলা
+                </button>
+
+                <button class="nav-action" id="themeToggle" type="button">
+                    🌙 Dark
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="details-hero">
+        <div class="hero-circle circle-one"></div>
+        <div class="hero-circle circle-two"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge"
+                 data-en="✦ MEDICINE REFERENCE DETAILS"
+                 data-bn="✦ ওষুধের রেফারেন্স বিবরণ">
+                ✦ MEDICINE REFERENCE DETAILS
+            </div>
+
+            <h1 class="hero-title">
+                <span data-en="Medicine" data-bn="ওষুধের">
+                    Medicine
+                </span>
+                <span data-en="Information" data-bn="তথ্য">
+                    Information
+                </span>
+            </h1>
+
+            <p class="hero-description"
+               data-en="Explore educational reference information, preparation details, safety notes and source information."
+               data-bn="শিক্ষামূলক রেফারেন্স তথ্য, প্রস্তুতির বিবরণ, নিরাপত্তা নোট এবং তথ্যসূত্র দেখুন।">
+                Explore educational reference information, preparation
+                details, safety notes and source information.
+            </p>
+        </div>
+    </section>
+
+    <!-- DETAILS CONTENT -->
+    <section class="details-section">
+        <div class="container">
+
+            <a href="medicines.html" class="back-btn mb-4"
+               data-en="← Back to Medicine Library"
+               data-bn="← ওষুধের লাইব্রেরিতে ফিরে যান">
+                ← Back to Medicine Library
+            </a>
+
+            <div class="alert alert-danger d-none rounded-4 mb-4" id="detailsError" role="alert"
+                 data-en="Unable to load the requested medicine reference."
+                 data-bn="অনুরোধকৃত ওষুধের রেফারেন্স লোড করা যায়নি।">
+                Unable to load the requested medicine reference.
+            </div>
+
+            <!-- MEDICINE OVERVIEW -->
+            <div class="content-card">
+                <div class="medicine-icon" id="medicineIcon">🌿</div>
+
+                <h2 class="medicine-name" id="medicineName">
+                    Loading...
+                </h2>
+
+                <span class="medicine-category" id="medicineCategoryBadge"
+                      data-en="Reference"
+                      data-bn="রেফারেন্স">
+                    Reference
+                </span>
+
+                <p class="content-text mt-3" id="medicineIntro">
+                    Loading introduction...
+                </p>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="content-card">
+                <h3 class="content-title"
+                    data-en="Description"
+                    data-bn="বিবরণ">
+                    Description
+                </h3>
+                <p class="content-text" id="medicineDescription"
+                   data-en="No additional description has been added to this record yet."
+                   data-bn="এই রেকর্ডে এখনো অতিরিক্ত কোনো বিবরণ যুক্ত করা হয়নি।">
+                    No additional description has been added to this record yet.
+                </p>
+            </div>
+
+            <!-- BASIC INFORMATION -->
+            <div class="content-card">
+                <h3 class="content-title"
+                    data-en="Basic Information"
+                    data-bn="প্রাথমিক তথ্য">
+                    Basic Information
+                </h3>
+
+                <div class="info-row">
+                    <span class="info-label"
+                          data-en="Reference Name"
+                          data-bn="রেফারেন্স নাম">
+                        Reference Name
+                    </span>
+                    <span class="info-value" id="referenceName">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label"
+                          data-en="Source Material"
+                          data-bn="উৎস উপাদান">
+                        Source Material
+                    </span>
+                    <span class="info-value" id="sourceMaterial">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label"
+                          data-en="Reference Category"
+                          data-bn="রেফারেন্স বিভাগ">
+                        Reference Category
+                    </span>
+                    <span class="info-value" id="referenceCategory">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label"
+                          data-en="Reference Status"
+                          data-bn="রেফারেন্স অবস্থা">
+                        Reference Status
+                    </span>
+                    <span class="info-value" id="referenceStatus">—</span>
+                </div>
+            </div>
+
+            <div class="content-card" id="privateWorkspace" hidden>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                    <h3 class="content-title mb-0"
+                        data-en="Private Doctor Workspace"
+                        data-bn="ব্যক্তিগত ডাক্তার ওয়ার্কস্পেস">Private Doctor Workspace</h3>
+                    <button class="btn btn-outline-primary" id="bookmarkButton" type="button">Save Reference</button>
+                </div>
+                <label class="form-label" for="privateNote" data-en="Private note" data-bn="ব্যক্তিগত নোট">Private note</label>
+                <textarea class="form-control" id="privateNote" maxlength="5000" rows="4"
+                          placeholder="Add a private note for this reference"
+                          data-en-placeholder="Add a private note for this reference"
+                          data-bn-placeholder="এই রেফারেন্সের জন্য একটি ব্যক্তিগত নোট লিখুন"></textarea>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button class="btn btn-primary" id="saveNoteButton" type="button"
+                            data-en="Save Note" data-bn="নোট সংরক্ষণ করুন">Save Note</button>
+                    <button class="btn btn-outline-danger" id="deleteNoteButton" type="button"
+                            data-en="Delete Note" data-bn="নোট মুছুন">Delete Note</button>
+                </div>
+                <p class="small text-muted mt-2 mb-0" id="workspaceMessage"></p>
+            </div>
+
+            <!-- TRADITIONAL INDICATIONS -->
+            <div class="content-card">
+                <h3 class="content-title"
+                    data-en="Traditional Homeopathic Indications"
+                    data-bn="প্রচলিত হোমিওপ্যাথিক নির্দেশনা">
+                    Traditional Homeopathic Indications
+                </h3>
+                <p class="content-text mb-3" id="traditionalRefText"
+                   data-en="Traditional homeopathic materia medica texts describe preparations using historical symptom-based terminology. Traditional claims are not established clinical effectiveness."
+                   data-bn="প্রচলিত হোমিওপ্যাথিক Materia Medica গ্রন্থে ঐতিহাসিক লক্ষণভিত্তিক পরিভাষা ব্যবহার করা হয়। প্রচলিত দাবি প্রমাণিত চিকিৎসাগত কার্যকারিতা নয়।">
+                    Traditional homeopathic materia medica texts describe preparations using historical symptom-based terminology. Traditional claims are not established clinical effectiveness.
+                </p>
+                <div id="indicationsList"></div>
+            </div>
+
+            <!-- RELATED CONDITIONS & SYMPTOMS -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="content-card h-100 mb-0">
+                        <h3 class="content-title"
+                            data-en="Related Conditions"
+                            data-bn="সম্পর্কিত অবস্থা">
+                            Related Conditions
+                        </h3>
+                        <div id="conditionsList"></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="content-card h-100 mb-0">
+                        <h3 class="content-title"
+                            data-en="Related Symptoms"
+                            data-bn="সম্পর্কিত লক্ষণ">
+                            Related Symptoms
+                        </h3>
+                        <div id="symptomsList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REFERENCE-BASED USAGE & DURATION -->
+            <div class="content-card">
+                <h3 class="content-title"
+                    data-en="Reference-Based Usage & Duration Information"
+                    data-bn="রেফারেন্স-ভিত্তিক ব্যবহার ও সময়কাল তথ্য">
+                    Reference-Based Usage & Duration Information
+                </h3>
+                <p class="content-text mb-3" id="usageInfo"
+                   data-en="No verified reference-based usage information has been attached to this record yet. Do not infer dosage or potency without an official pharmacopoeia source."
+                   data-bn="এই রেকর্ডে এখনো কোনো যাচাইকৃত ব্যবহার সংক্রান্ত তথ্য যুক্ত করা হয়নি। সরকারি Pharmacopoeia উৎস ছাড়া ডোজ বা পটেন্সি অনুমান করবেন না।">
+                    No verified reference-based usage information has been attached to this record yet. Do not infer dosage or potency without an official pharmacopoeia source.
+                </p>
+                <p class="content-text" id="durationInfo"
+                   data-en="Duration information is only displayed when supported by reliable published references. None verified for this entry."
+                   data-bn="কেবল নির্ভরযোগ্য প্রকাশিত রেফারেন্স সমর্থন করলে সময়কাল তথ্য দেখানো হয়। এই এন্ট্রির জন্য কোনো সময়কাল যাচাই করা হয়নি।">
+                    Duration information is only displayed when supported by reliable published references. None verified for this entry.
+                </p>
+            </div>
+
+            <!-- PREPARATION INFORMATION -->
+            <div class="content-card">
+                <h3 class="content-title"
+                    data-en="Preparation Information"
+                    data-bn="প্রস্তুতি সম্পর্কিত তথ্য">
+                    Preparation Information
+                </h3>
+
+                <p class="content-text" id="preparationInfo"
+                   data-en="Preparation methods and source-material specifications should be documented from an applicable official pharmacopoeia."
+                   data-bn="প্রযোজ্য সরকারি Pharmacopoeia থেকে প্রস্তুত প্রণালী ও উৎস উপাদানের বিবরণ নথিভুক্ত করতে হবে।">
+                    Preparation methods and source-material specifications should be documented from an applicable official pharmacopoeia.
+                </p>
+            </div>
+
+            <!-- PRECAUTIONS & CONTRAINDICATIONS -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="content-card h-100 mb-0">
+                        <h3 class="content-title"
+                            data-en="Precautions"
+                            data-bn="সতর্কতা">
+                            Precautions
+                        </h3>
+                        <p class="content-text" id="precautionsInfo"
+                           data-en="Consult qualified clinical references and verify product composition before use."
+                           data-bn="ব্যবহারের আগে নির্ভরযোগ্য ক্লিনিক্যাল রেফারেন্স এবং পণ্যের উপাদান যাচাই করুন।">
+                            Consult qualified clinical references and verify product composition before use.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="content-card h-100 mb-0">
+                        <h3 class="content-title"
+                            data-en="Contraindications"
+                            data-bn="প্রতিনির্দেশনা">
+                            Contraindications
+                        </h3>
+                        <p class="content-text" id="contraindicationsInfo"
+                           data-en="No verified contraindication list has been attached to this record yet. Review official safety monographs."
+                           data-bn="এই রেকর্ডে এখনো কোনো যাচাইকৃত প্রতিনির্দেশনা তালিকা যুক্ত করা হয়নি। সরকারি নিরাপত্তা মনোগ্রাফ পর্যালোচনা করুন।">
+                            No verified contraindication list has been attached to this record yet. Review official safety monographs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAFETY -->
+            <div class="warning-card">
+                <strong data-en="⚠ Medical Warning & Safety Information"
+                        data-bn="⚠ চিকিৎসা সতর্কতা ও নিরাপত্তা তথ্য">
+                    ⚠ Medical Warning & Safety Information
+                </strong>
+
+                <p class="mb-0 mt-2" id="safetyInfo"
+                   data-en="Do not use this educational page to make a diagnosis or determine a dose, potency or treatment duration. Product safety depends on the actual ingredients and preparation. Consult a qualified healthcare professional and do not delay evidence-based care."
+                   data-bn="রোগ নির্ণয়, ডোজ, পটেন্সি বা চিকিৎসার সময়কাল নির্ধারণে এই শিক্ষামূলক পেজ ব্যবহার করবেন না। পণ্যের নিরাপত্তা প্রকৃত উপাদান ও প্রস্তুতির ওপর নির্ভর করে। যোগ্য স্বাস্থ্যসেবা পেশাজীবীর পরামর্শ নিন এবং প্রমাণভিত্তিক চিকিৎসা নিতে দেরি করবেন না।">
+                    Do not use this educational page to make a diagnosis
+                    or determine a dose, potency or treatment duration.
+                    Product safety depends on the actual ingredients and
+                    preparation. Consult a qualified healthcare professional
+                    and do not delay evidence-based care.
+                </p>
+            </div>
+
+            <!-- EVIDENCE -->
+            <div class="notice-card">
+                <strong data-en="Evidence Note"
+                        data-bn="প্রমাণ সম্পর্কিত নোট">
+                    Evidence Note
+                </strong>
+
+                <p class="mb-0 mt-2"
+                   data-en="Traditional homeopathic use is distinct from established scientific or clinical evidence of effectiveness. Any clinical claim added to HomoeoZen must include a traceable source and an appropriate evidence-quality assessment."
+                   data-bn="প্রচলিত হোমিওপ্যাথিক ব্যবহার বৈজ্ঞানিক বা ক্লিনিক্যাল কার্যকারিতার প্রতিষ্ঠিত প্রমাণের সমান নয়। HomoeoZen-এ যুক্ত প্রতিটি চিকিৎসাগত দাবির সঙ্গে যাচাইযোগ্য উৎস এবং উপযুক্ত প্রমাণের মান মূল্যায়ন থাকতে হবে।">
+                    Traditional homeopathic use is distinct from established scientific or clinical evidence of effectiveness. Any clinical claim added to HomoeoZen must include a traceable source and an appropriate evidence-quality assessment.
+                </p>
+            </div>
+
+            <!-- SOURCES & PUBLICATION DETAILS -->
+            <div class="content-card">
+                <h3 class="content-title"
+                    data-en="Reference Sources & Publication Details"
+                    data-bn="তথ্যসূত্র ও প্রকাশনার বিবরণ">
+                    Reference Sources & Publication Details
+                </h3>
+                <div id="sourcesList"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="details-footer">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-5 col-md-6 mb-4">
+                    <div class="footer-brand">HomoeoZen</div>
+                    <p class="footer-description"
+                       data-en="A bilingual educational reference platform designed for doctors."
+                       data-bn="চিকিৎসকদের জন্য তৈরি একটি দ্বিভাষিক শিক্ষামূলক রেফারেন্স প্ল্যাটফর্ম।">
+                        A bilingual educational reference platform
+                        designed for doctors.
+                    </p>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title"
+                        data-en="Quick Links" data-bn="দ্রুত লিংক">
+                        Quick Links
+                    </h5>
+
+                    <ul class="footer-links">
+                        <li><a href="../index.html"
+                               data-en="Home" data-bn="হোম">Home</a></li>
+                        <li><a href="medicines.html"
+                               data-en="Medicine Library"
+                               data-bn="ওষুধের লাইব্রেরি">Medicine Library</a></li>
+                        <li><a href="../login.html"
+                               data-en="Doctor Login"
+                               data-bn="ডাক্তার লগইন">Doctor Login</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-title"
+                        data-en="Medical Notice"
+                        data-bn="চিকিৎসা সংক্রান্ত নোট">
+                        Medical Notice
+                    </h5>
+
+                    <p class="footer-description"
+                       data-en="Reference information does not replace professional medical judgment or evidence-based care."
+                       data-bn="রেফারেন্স তথ্য পেশাদার চিকিৎসকের সিদ্ধান্ত বা প্রমাণভিত্তিক চিকিৎসার বিকল্প নয়।">
+                        Reference information does not replace professional
+                        medical judgment or evidence-based care.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © <span id="currentYear"></span> HomoeoZen.
+                <span data-en="All Rights Reserved." data-bn="সর্বস্বত্ব সংরক্ষিত।">All Rights Reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/script.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+            const params = new URLSearchParams(window.location.search);
+            let activeMedicineSlug = params.get("medicine") || params.get("slug") || "arnica";
+            const medicineId = params.get("id");
+            const lang = localStorage.getItem("homoeozen-language") || "en";
+
+            function setBilingualText(el, enText, bnText) {
+                if (!el) return;
+                const en = enText || "";
+                const bn = bnText || en;
+                el.setAttribute("data-en", en);
+                el.setAttribute("data-bn", bn);
+                el.textContent = (localStorage.getItem("homoeozen-language") || "en") === "bn" ? bn : en;
+            }
+
+            function renderEmptyText(container, enMsg, bnMsg) {
+                container.textContent = "";
+                const p = document.createElement("p");
+                p.className = "content-text";
+                setBilingualText(p, enMsg, bnMsg);
+                container.appendChild(p);
+            }
+
+            const queryParams = new URLSearchParams({ action: "medicine" });
+            if (medicineId) {
+                queryParams.set("id", medicineId);
+            } else {
+                queryParams.set("medicine", activeMedicineSlug);
+            }
+
+            fetch("../backend/api.php?" + queryParams.toString(), { credentials: "same-origin" })
+                .then(function (response) {
+                    if (response.status === 401 || response.status === 403) {
+                        window.location.replace("../login.html?status=login_required");
+                        return null;
+                    }
+                    if (!response.ok) {
+                        throw new Error("Not found");
+                    }
+                    return response.json();
+                })
+                .then(function (data) {
+                    if (!data || !data.medicine) return;
+                    const med = data.medicine;
+                    if (med.slug) activeMedicineSlug = med.slug;
+                    initWorkspace(activeMedicineSlug);
+
+                    document.getElementById("medicineIcon").textContent = med.icon || "🌿";
+                    setBilingualText(document.getElementById("medicineName"), med.name_en, med.name_bn);
+                    setBilingualText(document.getElementById("referenceName"), med.name_en, med.name_bn);
+                    setBilingualText(document.getElementById("sourceMaterial"), med.source_material_en, med.source_material_bn);
+
+                    const catEn = med.category_name_en || (med.category ? med.category.charAt(0).toUpperCase() + med.category.slice(1) : "Reference");
+                    const catBn = med.category_name_bn || catEn;
+                    setBilingualText(document.getElementById("medicineCategoryBadge"), catEn, catBn);
+                    setBilingualText(document.getElementById("referenceCategory"), catEn, catBn);
+
+                    const isVerified = med.verification_status === "verified";
+                    setBilingualText(
+                        document.getElementById("referenceStatus"),
+                        isVerified ? "Verified Reference" : "Reference Entry",
+                        isVerified ? "যাচাইকৃত রেফারেন্স" : "রেফারেন্স এন্ট্রি"
+                    );
+
+                    document.title = (lang === "bn" ? (med.name_bn || med.name_en) : med.name_en) + " | HomoeoZen";
+
+                    setBilingualText(document.getElementById("medicineIntro"), med.summary_en, med.summary_bn);
+
+                    if (med.description_en || med.description_bn) {
+                        setBilingualText(document.getElementById("medicineDescription"), med.description_en, med.description_bn);
+                    }
+                    if (med.traditional_reference_en || med.traditional_reference_bn) {
+                        setBilingualText(document.getElementById("traditionalRefText"), med.traditional_reference_en, med.traditional_reference_bn);
+                    }
+                    if (med.preparation_info_en || med.preparation_info_bn) {
+                        setBilingualText(document.getElementById("preparationInfo"), med.preparation_info_en, med.preparation_info_bn);
+                    }
+                    if (med.usage_info_en || med.usage_info_bn) {
+                        setBilingualText(document.getElementById("usageInfo"), med.usage_info_en, med.usage_info_bn);
+                    }
+                    if (med.duration_info_en || med.duration_info_bn) {
+                        setBilingualText(document.getElementById("durationInfo"), med.duration_info_en, med.duration_info_bn);
+                    }
+                    if (med.precautions_en || med.precautions_bn) {
+                        setBilingualText(document.getElementById("precautionsInfo"), med.precautions_en, med.precautions_bn);
+                    }
+                    if (med.contraindications_en || med.contraindications_bn) {
+                        setBilingualText(document.getElementById("contraindicationsInfo"), med.contraindications_en, med.contraindications_bn);
+                    }
+                    if (med.safety_notes_en || med.safety_notes_bn) {
+                        setBilingualText(document.getElementById("safetyInfo"), med.safety_notes_en, med.safety_notes_bn);
+                    }
+
+                    // Indications
+                    const indContainer = document.getElementById("indicationsList");
+                    const indications = (data.indications || []).filter(function (i) {
+                        return i.evidence_level !== "demo" && !/\[(DEMO|ডেমো)\]/i.test(i.title_en || "");
+                    });
+                    if (indications.length === 0) {
+                        renderEmptyText(
+                            indContainer,
+                            "No traditional indications have been added to this record yet.",
+                            "এই রেকর্ডে এখনো কোনো প্রচলিত নির্দেশনা যুক্ত করা হয়নি।"
+                        );
+                    } else {
+                        indContainer.textContent = "";
+                        indications.forEach(function (item) {
+                            const div = document.createElement("div");
+                            div.className = "p-3 rounded-3 mb-2 border";
+                            const strong = document.createElement("strong");
+                            setBilingualText(strong, item.title_en, item.title_bn);
+                            const badge = document.createElement("span");
+                            badge.className = "badge text-bg-secondary ms-2";
+                            badge.textContent = item.evidence_level ? item.evidence_level.charAt(0).toUpperCase() + item.evidence_level.slice(1) : "Traditional";
+                            const p = document.createElement("p");
+                            p.className = "content-text mt-1 mb-0";
+                            setBilingualText(p, item.description_en, item.description_bn);
+                            div.appendChild(strong);
+                            div.appendChild(badge);
+                            div.appendChild(p);
+                            indContainer.appendChild(div);
+                        });
+                    }
+
+                    // Related Conditions
+                    const condContainer = document.getElementById("conditionsList");
+                    const conditions = data.related_conditions || [];
+                    if (conditions.length === 0) {
+                        renderEmptyText(condContainer, "No related conditions linked yet.", "এখনো কোনো সম্পর্কিত অবস্থা যুক্ত হয়নি।");
+                    } else {
+                        condContainer.textContent = "";
+                        conditions.forEach(function (c) {
+                            const div = document.createElement("div");
+                            div.className = "mb-2";
+                            const strong = document.createElement("strong");
+                            setBilingualText(strong, c.name_en, c.name_bn);
+                            const p = document.createElement("p");
+                            p.className = "content-text small mb-0";
+                            setBilingualText(p, c.relationship_note_en || c.description_en || "", c.relationship_note_bn || c.description_bn || "");
+                            div.appendChild(strong);
+                            div.appendChild(p);
+                            condContainer.appendChild(div);
+                        });
+                    }
+
+                    // Related Symptoms
+                    const symContainer = document.getElementById("symptomsList");
+                    const symptoms = data.related_symptoms || [];
+                    if (symptoms.length === 0) {
+                        renderEmptyText(symContainer, "No related symptoms linked yet.", "এখনো কোনো সম্পর্কিত লক্ষণ যুক্ত হয়নি।");
+                    } else {
+                        symContainer.textContent = "";
+                        const ul = document.createElement("ul");
+                        ul.className = "mb-0 ps-3";
+                        symptoms.forEach(function (s) {
+                            const li = document.createElement("li");
+                            li.className = "content-text mb-1";
+                            setBilingualText(li, s.name_en, s.name_bn);
+                            ul.appendChild(li);
+                        });
+                        symContainer.appendChild(ul);
+                    }
+
+                    // Reference Sources & Publication Details
+                    const srcContainer = document.getElementById("sourcesList");
+                    const sources = (data.sources || []).filter(function (x) {
+                        return x.verification_status !== "demo" && !/\[(DEMO|ডেমো)\]/i.test(x.source_title || "");
+                    });
+                    if (sources.length === 0) {
+                        renderEmptyText(
+                            srcContainer,
+                            "No verified source has been attached to this entry yet. The administrator should add the source title, author or organization, publication details, page number and URL where available.",
+                            "এই এন্ট্রির সঙ্গে এখনো কোনো যাচাইকৃত উৎস যুক্ত করা হয়নি। অ্যাডমিনিস্ট্রেটরকে উৎসের নাম, লেখক বা প্রতিষ্ঠান, প্রকাশনার বিবরণ, পৃষ্ঠা নম্বর এবং URL যুক্ত করতে হবে।"
+                        );
+                    } else {
+                        srcContainer.textContent = "";
+                        sources.forEach(function (src) {
+                            const div = document.createElement("div");
+                            div.className = "p-3 rounded-3 mb-2 border";
+                            const title = document.createElement("strong");
+                            title.textContent = src.source_title || "";
+                            const meta = document.createElement("p");
+                            meta.className = "content-text small mb-1 mt-1";
+                            meta.textContent = [
+                                src.author_or_org ? "Author/Org: " + src.author_or_org : "",
+                                src.publication_details ? "Publication: " + src.publication_details : "",
+                                src.page_number ? "Page: " + src.page_number : "",
+                                src.verification_status === "verified" ? "Status: Verified" : ""
+                            ].filter(Boolean).join(" | ");
+                            div.appendChild(title);
+                            div.appendChild(meta);
+                            if (src.source_url && /^https?:\/\//i.test(src.source_url)) {
+                                const a = document.createElement("a");
+                                a.href = src.source_url;
+                                a.target = "_blank";
+                                a.rel = "noopener noreferrer";
+                                a.className = "small";
+                                a.textContent = src.source_url;
+                                div.appendChild(a);
+                            }
+                            srcContainer.appendChild(div);
+                        });
+                    }
+                })
+                .catch(function () {
+                    document.getElementById("detailsError").classList.remove("d-none");
+                    document.getElementById("medicineName").textContent = "Not Found";
+                });
+
+            // Doctor Private Workspace (Bookmark & Notes) with CSRF
+            function initWorkspace(slug) {
+                const workspace = document.getElementById("privateWorkspace");
+                const message = document.getElementById("workspaceMessage");
+                fetch("../backend/api.php?action=session", { credentials: "same-origin" })
+                    .then(function (response) { return response.json(); })
+                    .then(function (data) {
+                        if (!data.user || data.user.role !== "doctor") return;
+                        const csrfToken = data.csrf_token || "";
+                        workspace.hidden = false;
+
+                        fetch("../backend/api.php?action=workspace&medicine=" + encodeURIComponent(slug), { credentials: "same-origin" })
+                            .then(function (response) { return response.json(); })
+                            .then(function (state) {
+                                document.getElementById("bookmarkButton").textContent = state.saved ? "Saved Reference" : "Save Reference";
+                                document.getElementById("privateNote").value = state.note || "";
+                            });
+
+                        document.getElementById("bookmarkButton").addEventListener("click", function () {
+                            fetch("../backend/api.php?action=bookmark", {
+                                method: "POST",
+                                credentials: "same-origin",
+                                headers: { "Content-Type": "application/x-www-form-urlencoded", "X-CSRF-Token": csrfToken },
+                                body: new URLSearchParams({ medicine: slug })
+                            })
+                                .then(function (response) { return response.json(); })
+                                .then(function (result) {
+                                    document.getElementById("bookmarkButton").textContent = result.saved ? "Saved Reference" : "Save Reference";
+                                    message.textContent = result.saved ? "Reference saved." : "Reference removed.";
+                                });
+                        });
+
+                        document.getElementById("saveNoteButton").addEventListener("click", function () {
+                            fetch("../backend/api.php?action=note", {
+                                method: "POST",
+                                credentials: "same-origin",
+                                headers: { "Content-Type": "application/x-www-form-urlencoded", "X-CSRF-Token": csrfToken },
+                                body: new URLSearchParams({ operation: "save", medicine: slug, note: document.getElementById("privateNote").value })
+                            })
+                                .then(function (response) { return response.json(); })
+                                .then(function (result) {
+                                    message.textContent = result.saved ? "Private note saved." : "Private note removed.";
+                                });
+                        });
+
+                        document.getElementById("deleteNoteButton").addEventListener("click", function () {
+                            if (!confirm("Delete your private note for this medicine?")) return;
+                            fetch("../backend/api.php?action=note", {
+                                method: "POST",
+                                credentials: "same-origin",
+                                headers: { "Content-Type": "application/x-www-form-urlencoded", "X-CSRF-Token": csrfToken },
+                                body: new URLSearchParams({ operation: "delete", medicine: slug })
+                            })
+                                .then(function (response) { return response.json(); })
+                                .then(function () {
+                                    document.getElementById("privateNote").value = "";
+                                    message.textContent = "Private note deleted.";
+                                });
+                        });
+                    });
+            }
+        });
+    </script>
+
+</body>
+</html>

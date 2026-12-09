@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Registration | HomoeoZen</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f0f9ff;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        .login-navbar {
+            background: rgba(255,255,255,.85);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(56,189,248,.2);
+            padding: 15px 0;
+        }
+
+        .brand-logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #0284c7;
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            color: #0f172a;
+        }
+
+        .nav-action {
+            border: 1px solid #bae6fd;
+            background: white;
+            color: #0369a1;
+            padding: 8px 15px;
+            border-radius: 25px;
+            margin-left: 7px;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .nav-action:hover {
+            background: #0284c7;
+            color: white;
+        }
+
+        /* HERO */
+        .register-hero {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 65px 20px 100px;
+            background: linear-gradient(135deg, #e0f2fe, #f0f9ff, #dbeafe);
+        }
+
+        .hero-circle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .circle-one {
+            width: 240px;
+            height: 240px;
+            background: rgba(56,189,248,.2);
+            top: -80px;
+            left: -60px;
+        }
+
+        .circle-two {
+            width: 180px;
+            height: 180px;
+            background: rgba(2,132,199,.15);
+            bottom: -70px;
+            right: 5%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 9px 18px;
+            background: rgba(255,255,255,.7);
+            border: 1px solid #bae6fd;
+            border-radius: 30px;
+            color: #0369a1;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(32px,5vw,52px);
+            font-weight: 800;
+            line-height: 1.2;
+            color: #0f172a;
+        }
+
+        .hero-title span {
+            color: #0284c7;
+        }
+
+        .hero-description {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 620px;
+            margin: 18px auto 0;
+        }
+
+        /* REGISTRATION CARD */
+        .register-section {
+            position: relative;
+            z-index: 2;
+            margin-top: -55px;
+            padding: 0 15px 80px;
+        }
+
+        .register-card {
+            max-width: 650px;
+            margin: auto;
+            padding: 38px;
+            border-radius: 25px;
+            background: rgba(255,255,255,.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid white;
+            box-shadow: 0 20px 60px rgba(2,132,199,.13);
+        }
+
+        .register-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            background: linear-gradient(135deg,#38bdf8,#0284c7);
+            color: white;
+            font-size: 28px;
+        }
+
+        .register-heading {
+            text-align: center;
+            font-size: 27px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .register-subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .form-control, .form-select {
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
+            font-size: 14px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 4px rgba(56,189,248,.15);
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg,#38bdf8,#0284c7);
+            color: white;
+            font-weight: 700;
+            transition: .3s;
+            box-shadow: 0 8px 20px rgba(2,132,199,.2);
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(2,132,199,.3);
+        }
+
+        .login-text {
+            text-align: center;
+            margin-top: 22px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .login-text a {
+            color: #0284c7;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .notice {
+            padding: 13px;
+            border-radius: 12px;
+            background: #f0f9ff;
+            color: #0369a1;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        .register-footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 20px 20px;
+        }
+
+        .footer-brand {
+            color: #38bdf8;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .footer-description {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-title {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 17px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 11px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #38bdf8;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        /* DARK MODE */
+        body.dark-mode {
+            background: #020617;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .login-navbar {
+            background: rgba(15,23,42,.95);
+        }
+
+        body.dark-mode .brand-logo span {
+            color: #f8fafc;
+        }
+
+        body.dark-mode .nav-action {
+            background: #1e293b;
+            color: #7dd3fc;
+            border-color: #334155;
+        }
+
+        body.dark-mode .register-hero {
+            background: linear-gradient(135deg,#0f172a,#082f49,#172554);
+        }
+
+        body.dark-mode .hero-title {
+            color: #f8fafc;
+        }
+
+        body.dark-mode .hero-description {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .hero-badge {
+            background: rgba(15,23,42,.7);
+            color: #7dd3fc;
+        }
+
+        body.dark-mode .register-card {
+            background: rgba(15,23,42,.96);
+            border-color: #334155;
+        }
+
+        body.dark-mode .register-heading,
+        body.dark-mode .form-label {
+            color: #f8fafc;
+        }
+
+        body.dark-mode .register-subtitle,
+        body.dark-mode .login-text {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .form-control,
+        body.dark-mode .form-select {
+            background: #1e293b;
+            color: white;
+            border-color: #475569;
+        }
+
+        body.dark-mode .form-select option {
+            background: #1e293b;
+            color: white;
+        }
+
+        body.dark-mode .notice {
+            background: #082f49;
+            color: #bae6fd;
+        }
+
+        @media(max-width:576px) {
+            .register-card {
+                padding: 25px 19px;
+            }
+
+            .register-hero {
+                padding: 50px 15px 85px;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *,*::before,*::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar login-navbar sticky-top">
+        <div class="container">
+            <a href="../index.html" class="brand-logo">
+                Homoeo<span>Zen</span>
+            </a>
+
+            <div class="d-flex align-items-center">
+                <a href="../index.html" class="nav-action d-none d-sm-inline-block"
+                   data-en="Home" data-bn="হোম">Home</a>
+
+                <button class="nav-action" id="languageToggle" type="button">
+                    বাংলা
+                </button>
+
+                <button class="nav-action" id="themeToggle" type="button">
+                    🌙 Dark
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="register-hero">
+        <div class="hero-circle circle-one"></div>
+        <div class="hero-circle circle-two"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge"
+                 data-en="✦ JOIN THE HOMOEOZEN COMMUNITY"
+                 data-bn="✦ HOMOEOZEN কমিউনিটিতে যোগ দিন">
+                ✦ JOIN THE HOMOEOZEN COMMUNITY
+            </div>
+
+            <h1 class="hero-title">
+                <span data-en="Create Your" data-bn="তৈরি করুন আপনার">
+                    Create Your
+                </span>
+                <br>
+                <span data-en="Doctor Account"
+                      data-bn="ডাক্তার অ্যাকাউন্ট">
+                    Doctor Account
+                </span>
+            </h1>
+
+            <p class="hero-description"
+               data-en="Register to request access to the HomoeoZen educational reference platform for doctors. Your submitted details may be reviewed before account approval."
+               data-bn="চিকিৎসকদের জন্য HomoeoZen শিক্ষামূলক রেফারেন্স প্ল্যাটফর্মে প্রবেশের আবেদন করতে নিবন্ধন করুন। অ্যাকাউন্ট অনুমোদনের আগে আপনার তথ্য যাচাই করা হতে পারে।">
+                Register to request access to the HomoeoZen educational
+                reference platform for doctors. Your submitted details
+                may be reviewed before account approval.
+            </p>
+        </div>
+    </section>
+
+    <!-- REGISTRATION FORM -->
+    <section class="register-section">
+        <div class="register-card">
+
+            <div class="register-icon">⚕</div>
+
+            <h2 class="register-heading"
+                data-en="Doctor Registration"
+                data-bn="ডাক্তার নিবন্ধন">
+                Doctor Registration
+            </h2>
+
+            <p class="register-subtitle"
+               data-en="Please provide your professional information"
+               data-bn="আপনার পেশাগত তথ্য প্রদান করুন">
+                Please provide your professional information
+            </p>
+
+            <div id="registerStatusAlert" class="d-none"></div>
+
+            <form id="registerForm" action="../backend/register.php" method="POST">
+                <input type="hidden" name="csrf_token" id="csrfToken">
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="fullName"
+                               data-en="Full Name *"
+                               data-bn="সম্পূর্ণ নাম *">
+                            Full Name *
+                        </label>
+
+                        <input type="text" id="fullName" name="fullName"
+                               class="form-control"
+                               placeholder="Enter your full name"
+                               data-en-placeholder="Enter your full name"
+                               data-bn-placeholder="আপনার সম্পূর্ণ নাম লিখুন"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="email"
+                               data-en="Email Address *"
+                               data-bn="ইমেইল ঠিকানা *">
+                            Email Address *
+                        </label>
+
+                        <input type="email" id="email" name="email"
+                               class="form-control"
+                               placeholder="Enter your email"
+                               data-en-placeholder="Enter your email"
+                               data-bn-placeholder="আপনার ইমেইল লিখুন"
+                               required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="phone"
+                               data-en="Phone Number *"
+                               data-bn="ফোন নম্বর *">
+                            Phone Number *
+                        </label>
+
+                        <input type="tel" id="phone" name="phone"
+                               class="form-control"
+                               placeholder="Enter phone number"
+                               data-en-placeholder="Enter phone number"
+                               data-bn-placeholder="ফোন নম্বর লিখুন"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="qualification"
+                               data-en="Professional Qualification *"
+                               data-bn="পেশাগত যোগ্যতা *">
+                            Professional Qualification *
+                        </label>
+
+                        <input type="text" id="qualification" name="qualification"
+                               class="form-control"
+                               placeholder="Enter qualification"
+                               data-en-placeholder="Enter qualification"
+                               data-bn-placeholder="যোগ্যতা লিখুন"
+                               required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="registrationNumber"
+                           data-en="Professional Registration Number"
+                           data-bn="পেশাগত নিবন্ধন নম্বর">
+                        Professional Registration Number
+                    </label>
+
+                    <input type="text" id="registrationNumber" name="registrationNumber"
+                           class="form-control"
+                           placeholder="Enter registration number (if applicable)"
+                           data-en-placeholder="Enter registration number (if applicable)"
+                           data-bn-placeholder="প্রযোজ্য হলে নিবন্ধন নম্বর লিখুন">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="institution"
+                           data-en="Institution / Workplace"
+                           data-bn="প্রতিষ্ঠান / কর্মস্থল">
+                        Institution / Workplace
+                    </label>
+
+                    <input type="text" id="institution" name="institution"
+                           class="form-control"
+                           placeholder="Enter institution or workplace"
+                           data-en-placeholder="Enter institution or workplace"
+                           data-bn-placeholder="প্রতিষ্ঠান বা কর্মস্থলের নাম লিখুন">
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="password"
+                               data-en="Password *"
+                               data-bn="পাসওয়ার্ড *">
+                            Password *
+                        </label>
+
+                        <input type="password" id="password" name="password"
+                               class="form-control"
+                               minlength="8"
+                               placeholder="Minimum 8 characters"
+                               data-en-placeholder="Minimum 8 characters"
+                               data-bn-placeholder="কমপক্ষে ৮ অক্ষর"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="confirmPassword"
+                               data-en="Confirm Password *"
+                               data-bn="পাসওয়ার্ড নিশ্চিত করুন *">
+                            Confirm Password *
+                        </label>
+
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                               class="form-control"
+                               minlength="8"
+                               placeholder="Re-enter password"
+                               data-en-placeholder="Re-enter password"
+                               data-bn-placeholder="আবার পাসওয়ার্ড লিখুন"
+                               required>
+                    </div>
+                </div>
+
+                <div class="notice mb-4"
+                     data-en="ℹ Registration is a request for access, not automatic approval. Professional details may be verified by an administrator."
+                     data-bn="ℹ নিবন্ধন হলো প্রবেশাধিকারের আবেদন, স্বয়ংক্রিয় অনুমোদন নয়। অ্যাডমিনিস্ট্রেটর আপনার পেশাগত তথ্য যাচাই করতে পারেন।">
+                    ℹ Registration is a request for access, not automatic
+                    approval. Professional details may be verified by an administrator.
+                </div>
+
+                <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox"
+                           id="terms" name="terms" value="1" required>
+
+                    <label class="form-check-label small" for="terms"
+                           data-en="I confirm that the information provided is accurate."
+                           data-bn="আমি নিশ্চিত করছি যে প্রদত্ত তথ্য সঠিক।">
+                        I confirm that the information provided is accurate.
+                    </label>
+                </div>
+
+                <button type="submit" class="register-btn"
+                        data-en="Submit Registration →"
+                        data-bn="নিবন্ধন জমা দিন →">
+                    Submit Registration →
+                </button>
+
+            </form>
+
+            <p class="login-text">
+                <span data-en="Already have an account?"
+                      data-bn="আগে থেকেই অ্যাকাউন্ট আছে?">
+                    Already have an account?
+                </span>
+
+                <a href="../login.html"
+                   data-en="Login"
+                   data-bn="লগইন করুন">
+                    Login
+                </a>
+            </p>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="register-footer">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-5 col-md-6 mb-4">
+                    <div class="footer-brand">HomoeoZen</div>
+
+                    <p class="footer-description"
+                       data-en="A bilingual educational homeopathic reference platform designed for doctors."
+                       data-bn="চিকিৎসকদের জন্য তৈরি একটি দ্বিভাষিক হোমিওপ্যাথিক শিক্ষামূলক রেফারেন্স প্ল্যাটফর্ম।">
+                        A bilingual educational homeopathic reference
+                        platform designed for doctors.
+                    </p>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title"
+                        data-en="Quick Links"
+                        data-bn="দ্রুত লিংক">
+                        Quick Links
+                    </h5>
+
+                    <ul class="footer-links">
+                        <li><a href="../index.html"
+                               data-en="Home" data-bn="হোম">Home</a></li>
+                        <li><a href="../login.html"
+                               data-en="Doctor Login" data-bn="ডাক্তার লগইন">Doctor Login</a></li>
+                        <li><a href="../index.html#about"
+                               data-en="About Us" data-bn="আমাদের সম্পর্কে">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-title"
+                        data-en="Important Note"
+                        data-bn="গুরুত্বপূর্ণ নোট">
+                        Important Note
+                    </h5>
+
+                    <p class="footer-description"
+                       data-en="Educational reference content does not replace professional medical judgment or evidence-based care."
+                       data-bn="শিক্ষামূলক রেফারেন্স তথ্য পেশাদার চিকিৎসকের সিদ্ধান্ত বা প্রমাণভিত্তিক চিকিৎসার বিকল্প নয়।">
+                        Educational reference content does not replace
+                        professional medical judgment or evidence-based care.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © <span id="currentYear"></span> HomoeoZen.
+                <span data-en="All Rights Reserved."
+                      data-bn="সর্বস্বত্ব সংরক্ষিত।">
+                    All Rights Reserved.
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/script.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Keep the footer year updated.
+            document.getElementById("currentYear").textContent =
+                new Date().getFullYear();
+
+            const status = new URLSearchParams(window.location.search).get("status");
+            const messages = {
+                success: { cls: "alert-success", text: "Registration submitted. Your account will be available after administrator approval." },
+                missing_fields: { cls: "alert-danger", text: "Please complete all required fields." },
+                invalid_email: { cls: "alert-danger", text: "Please enter a valid email address." },
+                weak_password: { cls: "alert-danger", text: "Use a password with at least 8 characters." },
+                password_mismatch: { cls: "alert-danger", text: "Password confirmation does not match." },
+                terms_required: { cls: "alert-danger", text: "Please confirm that your details are accurate." },
+                email_exists: { cls: "alert-warning", text: "An account already exists for this email address." },
+                invalid_fields: { cls: "alert-danger", text: "One or more fields are too long." },
+                csrf_invalid: { cls: "alert-danger", text: "Security token expired. Please submit the form again." },
+                server_error: { cls: "alert-danger", text: "Registration could not be completed. Please try again." }
+            };
+            if (messages[status]) {
+                const alertEl = document.getElementById("registerStatusAlert");
+                alertEl.className = "alert " + messages[status].cls + " small mb-3";
+                alertEl.textContent = messages[status].text;
+            }
+
+            fetch("../backend/api.php?action=session", { credentials: "same-origin" })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (data && data.csrf_token) {
+                        document.getElementById("csrfToken").value = data.csrf_token;
+                    }
+                });
+
+            const form = document.getElementById("registerForm");
+            const password = document.getElementById("password");
+            const confirmPassword = document.getElementById("confirmPassword");
+
+            // Validate matching passwords, then allow the form to POST to PHP.
+            form.addEventListener("submit", function (event) {
+                if (password.value !== confirmPassword.value) {
+                    event.preventDefault();
+                    const alertEl = document.getElementById("registerStatusAlert");
+                    alertEl.className = "alert alert-danger small mb-3";
+                    alertEl.textContent = (localStorage.getItem("homoeozen-language") || "en") === "bn"
+                        ? "পাসওয়ার্ড দুটি মেলেনি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+                        : "Passwords do not match. Please try again.";
+                    confirmPassword.focus();
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>

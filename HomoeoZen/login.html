@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Login | HomoeoZen</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f0f9ff;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .login-navbar {
+            background: rgba(255,255,255,0.82);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(56,189,248,0.2);
+            padding: 15px 0;
+        }
+
+        .brand-logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #0284c7;
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            color: #0f172a;
+        }
+
+        .nav-action {
+            border: 1px solid #bae6fd;
+            background: white;
+            color: #0369a1;
+            padding: 8px 15px;
+            border-radius: 25px;
+            margin-left: 7px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .nav-action:hover {
+            background: #0284c7;
+            color: white;
+        }
+
+        /* PREMIUM HERO */
+        .login-hero {
+            position: relative;
+            padding: 75px 20px 110px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #e0f2fe, #f0f9ff, #dbeafe);
+        }
+
+        .hero-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(2px);
+            animation: float 7s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .circle-one {
+            width: 260px;
+            height: 260px;
+            background: rgba(56,189,248,0.20);
+            top: -90px;
+            left: -70px;
+        }
+
+        .circle-two {
+            width: 190px;
+            height: 190px;
+            background: rgba(2,132,199,0.13);
+            right: 5%;
+            bottom: -70px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-22px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 760px;
+            margin: auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 9px 18px;
+            background: rgba(255,255,255,0.65);
+            border: 1px solid rgba(56,189,248,0.35);
+            border-radius: 30px;
+            color: #0369a1;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero-title {
+            font-size: clamp(35px, 5vw, 55px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 18px;
+            color: #0f172a;
+        }
+
+        .hero-title span {
+            color: #0284c7;
+        }
+
+        .hero-description {
+            color: #475569;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 620px;
+            margin: auto;
+        }
+
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .hero-feature {
+            background: rgba(255,255,255,0.7);
+            border: 1px solid rgba(56,189,248,0.25);
+            padding: 10px 16px;
+            border-radius: 25px;
+            color: #0369a1;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* LOGIN SECTION */
+        .login-section {
+            position: relative;
+            margin-top: -55px;
+            padding: 0 15px 80px;
+            z-index: 2;
+        }
+
+        .login-card {
+            max-width: 480px;
+            margin: auto;
+            padding: 38px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.88);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 20px 60px rgba(2,132,199,0.13);
+            transition: 0.3s;
+        }
+
+        .login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 65px rgba(2,132,199,0.18);
+        }
+
+        .login-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            color: white;
+            border-radius: 20px;
+            font-size: 28px;
+            box-shadow: 0 8px 20px rgba(2,132,199,0.25);
+        }
+
+        .login-heading {
+            text-align: center;
+            font-size: 27px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-label {
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            padding: 13px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.8);
+        }
+
+        .form-control:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 4px rgba(56,189,248,0.15);
+        }
+
+        .forgot-link {
+            color: #0284c7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(2,132,199,0.2);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(2,132,199,0.3);
+        }
+
+        .register-text {
+            text-align: center;
+            margin-top: 23px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .register-text a {
+            color: #0284c7;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .security-note {
+            text-align: center;
+            margin-top: 22px;
+            padding: 12px;
+            border-radius: 12px;
+            background: #f0f9ff;
+            color: #0369a1;
+            font-size: 12px;
+        }
+
+        /* FOOTER */
+        .login-footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 55px 20px 20px;
+        }
+
+        .footer-brand {
+            font-size: 25px;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .footer-description {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 350px;
+        }
+
+        .footer-title {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 11px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #38bdf8;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* DARK MODE */
+        body.dark-mode {
+            background: #020617;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .login-navbar {
+            background: rgba(15,23,42,0.92);
+        }
+
+        body.dark-mode .brand-logo span,
+        body.dark-mode .hero-title {
+            color: #f8fafc;
+        }
+
+        body.dark-mode .nav-action {
+            background: #1e293b;
+            color: #7dd3fc;
+            border-color: #334155;
+        }
+
+        body.dark-mode .login-hero {
+            background: linear-gradient(135deg, #0f172a, #082f49, #172554);
+        }
+
+        body.dark-mode .hero-title span {
+            color: #38bdf8;
+        }
+
+        body.dark-mode .hero-description {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .hero-badge,
+        body.dark-mode .hero-feature {
+            background: rgba(15,23,42,0.7);
+            color: #7dd3fc;
+        }
+
+        body.dark-mode .login-card {
+            background: rgba(15,23,42,0.95);
+            border-color: #334155;
+        }
+
+        body.dark-mode .login-heading,
+        body.dark-mode .form-label {
+            color: #f8fafc;
+        }
+
+        body.dark-mode .login-subtitle,
+        body.dark-mode .register-text {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .form-control {
+            background: #1e293b;
+            border-color: #475569;
+            color: white;
+        }
+
+        body.dark-mode .security-note {
+            background: #082f49;
+            color: #bae6fd;
+        }
+
+        @media (max-width: 576px) {
+            .login-hero {
+                padding: 55px 15px 90px;
+            }
+
+            .login-card {
+                padding: 27px 20px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .footer-column {
+                margin-bottom: 28px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar login-navbar sticky-top">
+        <div class="container">
+            <a href="index.html" class="brand-logo">
+                Homoeo<span>Zen</span>
+            </a>
+
+            <div class="d-flex align-items-center">
+                <a href="index.html" class="nav-action d-none d-sm-inline-block"
+                   data-en="Home" data-bn="হোম">Home</a>
+
+                <button class="nav-action" id="languageToggle" type="button">
+                    বাংলা
+                </button>
+
+                <button class="nav-action" id="themeToggle" type="button">
+                    🌙 Dark
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PREMIUM HERO SECTION -->
+    <section class="login-hero">
+        <div class="hero-circle circle-one"></div>
+        <div class="hero-circle circle-two"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge"
+                 data-en="✦ HOMOEOPATHIC REFERENCE PLATFORM"
+                 data-bn="✦ হোমিওপ্যাথিক রেফারেন্স প্ল্যাটফর্ম">
+                ✦ HOMOEOPATHIC REFERENCE PLATFORM
+            </div>
+
+            <h1 class="hero-title">
+                <span data-en="Welcome Back to" data-bn="ফিরে আসুন">Welcome Back to</span>
+                <br>
+                <span>HomoeoZen</span>
+            </h1>
+
+            <p class="hero-description"
+               data-en="A dedicated reference platform designed for registered doctors. Sign in to explore organized homeopathic medicine information and reference resources."
+               data-bn="নিবন্ধিত চিকিৎসকদের জন্য তৈরি একটি বিশেষ রেফারেন্স প্ল্যাটফর্ম। সাজানো হোমিওপ্যাথিক ওষুধের তথ্য এবং রেফারেন্স রিসোর্স দেখতে লগইন করুন।">
+                A dedicated reference platform designed for registered doctors.
+                Sign in to explore organized homeopathic medicine information
+                and reference resources.
+            </p>
+
+            <div class="hero-features">
+                <div class="hero-feature"
+                     data-en="🔎 Medicine Reference"
+                     data-bn="🔎 ওষুধের রেফারেন্স">
+                    🔎 Medicine Reference
+                </div>
+
+                <div class="hero-feature"
+                     data-en="🌐 Bangla & English"
+                     data-bn="🌐 বাংলা ও ইংরেজি">
+                    🌐 Bangla & English
+                </div>
+
+                <div class="hero-feature"
+                     data-en="🔐 Doctor Access"
+                     data-bn="🔐 চিকিৎসকদের প্রবেশাধিকার">
+                    🔐 Doctor Access
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGIN FORM -->
+    <section class="login-section">
+        <div class="login-card">
+
+            <div class="login-icon">⚕</div>
+
+            <h2 class="login-heading"
+                data-en="Doctor Login"
+                data-bn="ডাক্তার লগইন">
+                Doctor Login
+            </h2>
+
+            <p class="login-subtitle"
+               data-en="Sign in to access your professional workspace"
+               data-bn="আপনার প্রফেশনাল ওয়ার্কস্পেসে প্রবেশ করতে লগইন করুন">
+                Sign in to access your professional workspace
+            </p>
+
+            <div id="loginStatusAlert" class="d-none"></div>
+
+            <form id="loginForm" action="backend/login.php" method="POST">
+                <input type="hidden" name="csrf_token" id="csrfToken">
+
+                <div class="mb-3">
+                    <label for="email" class="form-label"
+                           data-en="Email Address"
+                           data-bn="ইমেইল ঠিকানা">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        data-en-placeholder="Enter your email"
+                        data-bn-placeholder="আপনার ইমেইল লিখুন"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label"
+                           data-en="Password"
+                           data-bn="পাসওয়ার্ড">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        class="form-control"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        data-en-placeholder="Enter your password"
+                        data-bn-placeholder="আপনার পাসওয়ার্ড লিখুন"
+                        required>
+                </div>
+
+                <div class="d-flex justify-content-end mb-4">
+                    <a href="pages/forgot-password.html" class="forgot-link"
+                       data-en="Forgot Password?"
+                       data-bn="পাসওয়ার্ড ভুলে গেছেন?">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <button type="submit" class="login-btn"
+                        data-en="Sign In →"
+                        data-bn="লগইন করুন →">
+                    Sign In →
+                </button>
+
+            </form>
+
+            <p class="register-text">
+                <span data-en="Don't have an account?"
+                      data-bn="অ্যাকাউন্ট নেই?">
+                    Don't have an account?
+                </span>
+
+                <a href="pages/register.html"
+                   data-en="Register"
+                   data-bn="নিবন্ধন করুন">
+                    Register
+                </a>
+            </p>
+
+            <div class="security-note"
+                 data-en="🔒 Restricted access for registered doctors. Account verification may be required."
+                 data-bn="🔒 শুধুমাত্র নিবন্ধিত চিকিৎসকদের জন্য। অ্যাকাউন্ট যাচাই প্রয়োজন হতে পারে।">
+                🔒 Restricted access for registered doctors.
+                Account verification may be required.
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="login-footer">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-5 col-md-6 footer-column">
+                    <div class="footer-brand">HomoeoZen</div>
+
+                    <p class="footer-description"
+                       data-en="A bilingual homeopathic reference platform designed to help registered doctors explore organized medicine information and educational resources."
+                       data-bn="নিবন্ধিত চিকিৎসকদের জন্য তৈরি একটি দ্বিভাষিক হোমিওপ্যাথিক রেফারেন্স প্ল্যাটফর্ম, যেখানে ওষুধের তথ্য ও শিক্ষামূলক রিসোর্স পাওয়া যাবে।">
+                        A bilingual homeopathic reference platform designed
+                        to help registered doctors explore organized medicine
+                        information and educational resources.
+                    </p>
+                </div>
+
+                <div class="col-lg-3 col-md-6 footer-column">
+                    <h5 class="footer-title"
+                        data-en="Quick Links"
+                        data-bn="দ্রুত লিংক">
+                        Quick Links
+                    </h5>
+
+                    <ul class="footer-links">
+                        <li><a href="index.html"
+                               data-en="Home"
+                               data-bn="হোম">Home</a></li>
+
+                        <li><a href="index.html#about"
+                               data-en="About Us"
+                               data-bn="আমাদের সম্পর্কে">About Us</a></li>
+
+                        <li><a href="pages/register.html"
+                               data-en="Doctor Registration"
+                               data-bn="ডাক্তার নিবন্ধন">Doctor Registration</a></li>
+
+                        <li><a href="index.html#contact"
+                               data-en="Contact"
+                               data-bn="যোগাযোগ">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6 footer-column">
+                    <h5 class="footer-title"
+                        data-en="Important Information"
+                        data-bn="গুরুত্বপূর্ণ তথ্য">
+                        Important Information
+                    </h5>
+
+                    <p class="footer-description"
+                       data-en="HomoeoZen provides educational reference information. It does not replace professional medical judgment, evidence-based care, or emergency treatment."
+                       data-bn="HomoeoZen শিক্ষামূলক রেফারেন্স তথ্য প্রদান করে। এটি পেশাদার চিকিৎসকের সিদ্ধান্ত, প্রমাণভিত্তিক চিকিৎসা বা জরুরি চিকিৎসার বিকল্প নয়।">
+                        HomoeoZen provides educational reference information.
+                        It does not replace professional medical judgment,
+                        evidence-based care, or emergency treatment.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © <span id="currentYear"></span> HomoeoZen.
+                <span data-en="All Rights Reserved."
+                      data-bn="সর্বস্বত্ব সংরক্ষিত।">
+                    All Rights Reserved.
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main JS -->
+    <script src="assets/js/script.js"></script>
+
+    <!-- Page-specific JS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Current year
+            document.getElementById("currentYear").textContent =
+                new Date().getFullYear();
+
+            const status = new URLSearchParams(window.location.search).get("status");
+            const messages = {
+                invalid_credentials: { cls: "alert-danger", text: "Email or password is incorrect." },
+                pending: { cls: "alert-warning", text: "Your registration is awaiting administrator approval." },
+                rejected: { cls: "alert-danger", text: "Your registration was not approved. Please contact an administrator." },
+                logged_out: { cls: "alert-success", text: "You have been signed out." },
+                session_expired: { cls: "alert-warning", text: "Your session expired due to inactivity. Please sign in again." },
+                login_required: { cls: "alert-warning", text: "Please sign in to access your workspace." },
+                admin_required: { cls: "alert-danger", text: "Administrator access is required." },
+                password_reset_success: { cls: "alert-success", text: "Your password has been updated. Please sign in." },
+                csrf_invalid: { cls: "alert-danger", text: "Security token expired. Please submit the form again." },
+                invalid_request: { cls: "alert-danger", text: "The request could not be processed. Please try again." },
+                server_error: { cls: "alert-danger", text: "A server error occurred. Please try again." }
+            };
+            if (messages[status]) {
+                const alertEl = document.getElementById("loginStatusAlert");
+                alertEl.className = "alert " + messages[status].cls + " small mb-3";
+                alertEl.textContent = messages[status].text;
+            }
+
+            fetch("backend/api.php?action=session", { credentials: "same-origin" })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (data && data.csrf_token) {
+                        document.getElementById("csrfToken").value = data.csrf_token;
+                    }
+                });
+
+        });
+    </script>
+
+</body>
+</html>
